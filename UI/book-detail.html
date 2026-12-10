@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图书详情 - 校园二手图书交易平台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+  <div class="page-head"><h1>图书详情</h1><p>后端 XPath 精确查询返回 XML 片段后解析渲染</p></div>
+  <section class="card">
+    <div class="detail" id="detail"><div class="empty">加载中…</div></div>
+    <p style="margin-top:18px"><a class="btn ghost" href="main.html">返回图书大厅</a></p>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+initPage('detail', function () {
+  var id = new URLSearchParams(location.search).get('id') || 'B100001';
+  api('/api/books?field=id&mode=exact&q=' + encodeURIComponent(id)).then(function (xml) {
+    var doc = new DOMParser().parseFromString(xml, 'application/xml');
+    var b = doc.getElementsByTagName('book')[0];
+    if (!b) { document.getElementById('detail').innerHTML = '<div class="empty">没有找到该图书</div>'; return; }
+    var val = function (t) { var n = b.getElementsByTagName(t)[0]; return n ? n.textContent : ''; };
+    var fields = [['编号', b.getAttribute('id') || ''], ['书名', val('title')], ['作者', val('author')],
+      ['分类', val('category')], ['价格', '￥' + Number(val('price') || 0).toFixed(2)],
+      ['成色', val('condition')], ['卖家', b.getAttribute('seller') || val('seller')],
+      ['发布时间', val('publishDate')], ['状态', val('status')],
+      ['联系方式', val('contact') || '未填写'], ['描述', val('desc') || '暂无']];
+    document.getElementById('detail').innerHTML = fields.map(function (f) {
+      return '<div><b>' + escapeHtml(f[0]) + '</b>' + escapeHtml(f[1]) + '</div>';
+    }).join('');
+  }).catch(function (e) { toast(e.message); });
+});
+</script>
+</body>
+</html>

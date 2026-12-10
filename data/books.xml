@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<books xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="books.xsd">
+  <book id="B100001" seller="李四">
+    <title>计算机组成原理（第3版）</title>
+    <author>唐朔飞</author>
+    <category>计算机</category>
+    <price>15.50</price>
+    <condition>八成新</condition>
+    <publishDate>2026-11-02</publishDate>
+    <status>在售</status>
+    <contact>13800000002</contact>
+    <desc>第3版教材，笔记较少，附赠配套习题册。</desc>
+  </book>
+  <book id="B100002" seller="张三">
+    <title>计算机网络（第7版）</title>
+    <author>谢希仁</author>
+    <category>计算机</category>
+    <price>22.00</price>
+    <condition>九成新</condition>
+    <publishDate>2026-11-05</publishDate>
+    <status>在售</status>
+    <contact>13800000003</contact>
+    <desc>自用一学期，只有少量划线，配套光盘齐全。</desc>
+  </book>
+  <book id="B100003" seller="李四">
+    <title>离散数学（左孝凌版）</title>
+    <author>左孝凌</author>
+    <category>计算机</category>
+    <price>12.00</price>
+    <condition>七成新</condition>
+    <publishDate>2026-11-08</publishDate>
+    <status>在售</status>
+    <contact>13800000002</contact>
+    <desc>书角有翻阅痕迹，内容完整无缺页。</desc>
+  </book>
+  <book id="B100004" seller="张三">
+    <title>大学英语（泛读教程）</title>
+    <author>翟象俊</author>
+    <category>外语</category>
+    <price>9.00</price>
+    <condition>全新</condition>
+    <publishDate>2026-11-10</publishDate>
+    <status>在售</status>
+    <contact>13800000003</contact>
+    <desc>买重复了，塑封都没拆。</desc>
+  </book>
+  <book id="B100005" seller="李四">
+    <title>数据结构（C语言版）</title>
+    <author>严蔚敏</author>
+    <category>计算机</category>
+    <price>18.00</price>
+    <condition>八成新</condition>
+    <publishDate>2026-11-12</publishDate>
+    <status>在售</status>
+    <contact>13800000002</contact>
+    <desc>配套实验手册一并附送，重点章节有标签。</desc>
+  </book>
+  <book id="B100006" seller="张三">
+    <title>线性代数（第六版）</title>
+    <author>同济大学数学系</author>
+    <category>数学</category>
+    <price>8.00</price>
+    <condition>六成新</condition>
+    <publishDate>2026-11-15</publishDate>
+    <status>在售</status>
+    <contact>13800000003</contact>
+    <desc>有笔记，适合复习备考使用。</desc>
+  </book>
+  <book id="B100007" seller="李四">
+    <title>算法导论（第3版）</title>
+    <author>Thomas H. Cormen</author>
+    <category>计算机</category>
+    <price>55.00</price>
+    <condition>九成新</condition>
+    <publishDate>2026-11-18</publishDate>
+    <status>在售</status>
+    <contact>13800000002</contact>
+    <desc>英文影印版，几乎没怎么翻，内页干净。</desc>
+  </book>
+  <book id="B100008" seller="张三">
+    <title>红楼梦（人民文学版）</title>
+    <author>曹雪芹</author>
+    <category>文学</category>
+    <price>25.00</price>
+    <condition>九成新</condition>
+    <publishDate>2026-11-20</publishDate>
+    <status>在售</status>
+    <contact>13800000003</contact>
+    <desc>四册全套，书脊完好。</desc>
+  </book>
+  <book id="B100009" seller="李四">
+    <title>考研数学复习全书</title>
+    <author>李永乐</author>
+    <category>考研</category>
+    <price>30.00</price>
+    <condition>七成新</condition>
+    <publishDate>2026-11-22</publishDate>
+    <status>在售</status>
+    <contact>13800000002</contact>
+    <desc>2024版，含真题解析分册。</desc>
+  </book>
+  <book id="B100010" seller="张三">
+    <title>微观经济学（第七版）</title>
+    <author>高鸿业</author>
+    <category>经济</category>
+    <price>20.00</price>
+    <condition>八成新</condition>
+    <publishDate>2026-11-25</publishDate>
+    <status>在售</status>
+    <contact>13800000003</contact>
+    <desc>课堂笔记见书页边注，不影响阅读。</desc>
+  </book>
+</books>

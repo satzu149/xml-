@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<logs>
+  
+  <log id="L0001">
+    <time>2026-11-28 09:00:00</time>
+    <user>系统</user>
+    <action>初始化</action>
+    <detail>系统加载 4 个 XML 数据文件（users.xml、books.xml、categories.xml、logs.xml）</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0002">
+    <time>2026-11-28 09:37:13</time>
+    <user>lisi</user>
+    <action>登录</action>
+    <detail>用户登录成功</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0003">
+    <time>2026-11-28 09:48:02</time>
+    <user>李四</user>
+    <action>发布</action>
+    <detail>发布图书：计算机组成原理（第3版）（B100001）</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0004">
+    <time>2026-11-28 10:02:26</time>
+    <user>李四</user>
+    <action>修改</action>
+    <detail>修改图书：数据结构（C语言版）（B100005）</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0005">
+    <time>2026-11-28 11:51:04</time>
+    <user>admin</user>
+    <action>登录</action>
+    <detail>用户登录成功</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0006">
+    <time>2026-11-28 11:51:06</time>
+    <user>admin</user>
+    <action>退出登录</action>
+    <detail>用户主动退出</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0007">
+    <time>2026-11-28 11:51:16</time>
+    <user>202402151360</user>
+    <action>登录失败</action>
+    <detail>用户名或密码错误</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0008">
+    <time>2026-11-28 11:51:20</time>
+    <user>202402151360</user>
+    <action>登录失败</action>
+    <detail>用户名或密码错误</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0009">
+    <time>2026-11-28 11:55:23</time>
+    <user>lisi</user>
+    <action>登录</action>
+    <detail>用户登录成功</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0010">
+    <time>2026-11-28 11:56:09</time>
+    <user>lisi</user>
+    <action>退出登录</action>
+    <detail>用户主动退出</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+  
+  <log id="L0011">
+    <time>2026-11-28 11:57:08</time>
+    <user>lisi</user>
+    <action>登录</action>
+    <detail>用户登录成功</detail>
+    <ip>127.0.0.1</ip>
+  </log>
+
+
+  <log id="L0012"><time>2026-12-10 11:39:44</time><user>satzu</user><action>注册</action><detail>新用户注册：kh</detail><ip>127.0.0.1</ip></log>
+
+</logs>

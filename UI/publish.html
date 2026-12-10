@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布图书 - 校园二手图书交易平台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+  <div class="page-head"><h1 id="title">发布图书</h1><p>表单数据将封装成 XML 后通过 AJAX 提交</p></div>
+  <section class="card form-card" style="max-width:660px">
+    <form id="form">
+      <div class="field"><label>书名 *</label><input id="pTitle"></div>
+      <div class="row2">
+        <div class="field"><label>作者 *</label><input id="pAuthor"></div>
+        <div class="field"><label>分类 *</label><select id="pCategory"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>价格（元）*</label><input id="pPrice" type="number" step="0.01" min="0.01"></div>
+        <div class="field"><label>成色</label><select id="pCondition">
+          <option>全新</option><option>九成新</option><option selected>八成新</option>
+          <option>七成新</option><option>六成新</option><option>五成新</option>
+        </select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>联系电话（选填）</label><input id="pContact"></div>
+        <div class="field"><label>状态</label><select id="pStatus"><option>在售</option><option>已售</option></select></div>
+      </div>
+      <div class="field"><label>图书描述（选填）</label><textarea id="pDesc" rows="3"></textarea></div>
+      <div class="actions"><button class="btn" type="submit" id="submit">提交</button>
+        <a class="btn ghost" href="mine.html">取消</a></div>
+    </form>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+var editId = new URLSearchParams(location.search).get('id') || '';
+function fill(data) {
+  document.getElementById('pTitle').value = data.title || '';
+  document.getElementById('pAuthor').value = data.author || '';
+  document.getElementById('pCategory').value = data.category || '';
+  document.getElementById('pPrice').value = Number(data.price || 0).toFixed(2);
+  document.getElementById('pCondition').value = data.condition || '八成新';
+  document.getElementById('pContact').value = data.contact || '';
+  document.getElementById('pStatus').value = data.status || '在售';
+  document.getElementById('pDesc').value = data.desc || '';
+}
+initPage('publish', function (me) {
+  if (!me) { toast('请先登录'); location.href = 'login.html'; return; }
+  api('/api/categories').then(function (d) {
+    document.getElementById('pCategory').innerHTML = d.list.map(function (c) {
+      return '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</option>';
+    }).join('');
+    if (editId) return api('/api/books?field=id&mode=exact&q=' + encodeURIComponent(editId)).then(function (xml) {
+      var doc = new DOMParser().parseFromString(xml, 'application/xml');
+      var b = doc.getElementsByTagName('book')[0];
+      if (!b) { toast('图书不存在'); return; }
+      var val = function (t) { var n = b.getElementsByTagName(t)[0]; return n ? n.textContent : ''; };
+      document.getElementById('title').textContent = '修改图书（' + editId + '）';
+      document.getElementById('submit').textContent = '保存修改';
+      fill({ title: val('title'), author: val('author'), category: val('category'), price: val('price'),
+        condition: val('condition'), contact: val('contact'), status: val('status'), desc: val('desc') });
+    });
+  }).catch(function (e) { toast(e.message); });
+
+  document.getElementById('form').onsubmit = function (e) {
+    e.preventDefault();
+    var payload = {
+      title: document.getElementById('pTitle').value.trim(),
+      author: document.getElementById('pAuthor').value.trim(),
+      category: document.getElementById('pCategory').value,
+      price: document.getElementById('pPrice').value,
+      condition: document.getElementById('pCondition').value,
+      contact: document.getElementById('pContact').value.trim(),
+      status: document.getElementById('pStatus').value,
+      desc: document.getElementById('pDesc').value.trim()
+    };
+    var xml = buildBookXml(payload);
+    var req = editId ? api('/api/books/' + encodeURIComponent(editId), { method: 'PUT', xml: xml })
+                     : api('/api/books', { method: 'POST', xml: xml });
+    req.then(function () { toast(editId ? '修改成功' : '发布成功'); location.href = 'mine.html'; })
+       .catch(function (err) { toast(err.message); });
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+一、目录结构（data + server + UI 三段式，入口 server.js 在根目录，共 9 个页面）
+
+XML大作业-校园二手图书交易平台/
+├─ server.js              根目录启动入口（node server.js 直接用）
+├─ package.json           依赖：@xmldom/xmldom、xpath
+├─ node_modules/          已随包附带，可离线直接运行
+├─ 启动.bat               双击即启动
+├─ data/                  5 个文件：4 个 XML 数据 + 1 个 Schema
+│   ├─ users.xml          用户（密码为 盐:散列值 形式）
+│   ├─ books.xml          图书（10 条示例数据，声明 books.xsd）
+│   ├─ categories.xml     分类（7 个分类）
+│   ├─ logs.xml           操作日志（审计记录）
+│   └─ books.xsd          图书 XML Schema 结构约束
+├─ server/                业务逻辑层 + 数据访问层
+│   ├─ config.js          端口与 4 个 XML 文件路径
+│   └─ services/
+│       ├─ store.js           数据访问层：XML 加载/序列化、XPath 查询、字面量安全封装
+│       ├─ userService.js     注册、登录、SHA-256 加盐散列、XPath 唯一性校验
+│       ├─ bookService.js     发布、修改、删除、XPath 精确/模糊检索、XML 序列化
+│       ├─ categoryService.js 分类查询与新增
+│       ├─ logService.js      日志写入、XML 序列化与检索
+│       └─ session.js         内存会话令牌（2 小时有效）
+└─ UI/                    9 个页面 + 样式 / 脚本 / XSL
+    ├─ index.html         首页（统计与功能导航）
+    ├─ main.html          图书大厅（浏览 / 排序 / 分页 / 查询 / 我的发布 / 发布 / 日志）
+    ├─ mine.html          我的发布
+    ├─ publish.html       发布 / 修改图书（XML 封装提交）
+    ├─ book-detail.html   图书详情
+    ├─ categories.html    分类管理
+    ├─ logs.html          操作日志（logs.xsl 格式化输出）
+    ├─ login.html         登录
+    ├─ register.html      注册
+    ├─ css/style.css      全站样式
+    ├─ js/app.js          主页面逻辑：XSLT 渲染、分页、查询、表单
+    ├─ js/common.js       多页面公共脚本：AJAX、令牌、导航、XML 封装
+    ├─ xsl/books.xsl      图书 XML→HTML 表格（xsl:sort、format-number）
+    └─ xsl/logs.xsl       日志 XML→HTML 表格（xsl:sort）
+
+二、启动方式（Windows）
+
+方式一：双击根目录的 启动.bat
+方式二：在项目根目录（能看到 server.js 的那一层）执行
+    node server.js
+然后浏览器访问 http://127.0.0.1:8080/index.html
+
+端口被占用时换端口（PowerShell）：
+    $env:PORT=8081; node server.js
+（cmd）：
+    set PORT=8081 && node server.js
+
+需要重装依赖时（可选，包内已带 node_modules）：
+    npm install
+
+三、测试账号
+
+管理员：admin / admin123
+普通用户：lisi / 123456（姓名 李四，名下已有 5 本在售图书）
+
+四、页面说明（9 个，满足评分标准“页面个数不少于 8”）
+
+首页 / 图书大厅 / 我的发布 / 发布图书 / 图书详情 / 分类管理 / 操作日志 / 登录 / 注册。
+
+图书大厅：全部分类筛选 + 按价格/书名/作者/编号/发布时间排序 + 每页 5/10/20/全部
+          + 关键词检索（精确 = / 模糊 contains），表格由 books.xsl 通过 XSLTProcessor 生成。
+我的发布：按 @seller 取当前用户发布的图书，可编辑、删除（服务端校验只能操作本人数据）。
+发布图书：表单字段由 buildBookXml() 封装成 <book> XML，以 application/xml 提交并写入 books.xml。
+图书详情：后端 XPath 精确查询返回 XML 片段后解析展示。
+分类管理：浏览全部分类，登录后可新增。
+操作日志：/api/logs/xml 返回 XML，由 logs.xsl 格式化输出；可按用户/操作/详情检索。
+首页：展示图书数、分类数、功能导航与最新上架。
+
+五、接口一览（均为 JSON，XML 检索接口返回 XML）
+
+GET  /api/me                     当前登录用户
+POST /api/register               注册（自动登录）
+POST /api/login                  登录，返回 token
+POST /api/logout                 退出
+GET  /api/books?category=&field=&mode=&q=    检索，返回 books XML 片段
+POST /api/books                  发布（需登录，JSON 或 XML 均可）
+PUT  /api/books/:id              修改（需登录，限本人或管理员）
+DELETE /api/books/:id            删除（需登录，限本人或管理员）
+GET  /api/mybooks                我的发布（需登录）
+GET  /api/categories             分类列表
+POST /api/categories             新增分类（需登录）
+GET  /api/logs?user=&action=&keyword=   日志检索（JSON）
+GET  /api/logs/xml?user=&action=&keyword=   日志检索（XML，供 logs.xsl 使用）
+
+六、说明
+
+1. 数据全部存放在 data 目录的 4 个 XML 文件中，books.xml 通过 books.xsd 声明结构约束。
+2. 密码以「随机盐 + SHA-256」方式存储，users.xml 中不会出现明文密码。
+3. 会话令牌保存在内存，服务重启后需重新登录；数据访问层为读整份 XML→修改→整体写回。
+4. 删除 data 里的记录等于删除数据，建议先备份。

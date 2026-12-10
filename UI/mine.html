@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的发布 - 校园二手图书交易平台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+  <div class="page-head"><h1>我的发布</h1><p>只显示当前用户发布的图书（服务端按 seller 校验越权）</p></div>
+  <section class="card">
+    <div class="table-wrap" id="list"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+function render(list) {
+  var box = document.getElementById('list');
+  if (!list.length) { box.innerHTML = '<div class="empty">你还没有发布图书，去发布一本吧</div>'; return; }
+  var rows = list.map(function (b) {
+    return '<tr><td class="mono">' + escapeHtml(b.id) + '</td><td>' + escapeHtml(b.title) + '</td>' +
+      '<td>' + escapeHtml(b.category) + '</td><td class="price">' + Number(b.price).toFixed(2) + '</td>' +
+      '<td>' + escapeHtml(b.condition) + '</td><td>' + escapeHtml(b.status) + '</td>' +
+      '<td class="ops"><a href="publish.html?id=' + encodeURIComponent(b.id) + '">编辑</a> ' +
+      '<button class="link danger" data-del="' + escapeHtml(b.id) + '">删除</button></td></tr>';
+  }).join('');
+  box.innerHTML = '<table class="book-table"><thead><tr><th>编号</th><th>书名</th><th>分类</th><th>价格</th>' +
+    '<th>成色</th><th>状态</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  Array.prototype.forEach.call(box.querySelectorAll('[data-del]'), function (btn) {
+    btn.onclick = function () {
+      if (!confirm('确定删除这条图书发布吗？')) return;
+      api('/api/books/' + encodeURIComponent(btn.getAttribute('data-del')), { method: 'DELETE' })
+        .then(function () { toast('已删除'); return load(); })
+        .catch(function (e) { toast(e.message); });
+    };
+  });
+}
+function load() { return api('/api/mybooks').then(function (d) { render(d.list); }); }
+initPage('mine', function (me) {
+  if (!me) { document.getElementById('list').innerHTML = '<div class="empty">请先登录</div>'; return; }
+  load().catch(function (e) { toast(e.message); });
+});
+</script>
+</body>
+</html>

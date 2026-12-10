@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+  <user id="U1">
+    <username>admin</username>
+    <password>febf0aa9e2d920c3:89d113ef2359ce9311edb8c64a80a0c59134bd47be7444b74333959310a8f47a</password>
+    <name>管理员</name>
+    <contact>13800000000</contact>
+    <role>admin</role>
+    <regTime>2026-09-01 10:00:00</regTime>
+  </user>
+  <user id="U2">
+    <username>lisi</username>
+    <password>9d1f15ac2ceca85c:cb0e74964f88266a4a7d5126bc9cf515d5915a199d9d0730ae49840c9aad0ded</password>
+    <name>李四</name>
+    <contact>13800000002</contact>
+    <role>user</role>
+    <regTime>2026-09-01 10:00:00</regTime>
+  </user>
+<user id="U3"><username>satzu</username><password>7bc116bd937d6219:cf933f792245c22d78196bc3109b658ba30a9dab7e3b3101f88e81d23b46cbf5</password><name>kh</name><contact></contact><role>user</role><regTime>2026-12-10 11:39:44</regTime></user></users>

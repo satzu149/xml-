@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作日志 - 校园二手图书交易平台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+  <div class="page-head"><h1>操作日志（审计记录）</h1><p>logs.xml 经 logs.xsl 由 XSLTProcessor 格式化输出</p></div>
+  <section class="card">
+    <div class="toolbar">
+      <input id="lUser" placeholder="用户">
+      <input id="lAction" placeholder="操作">
+      <input id="lKeyword" placeholder="详情关键词">
+      <button class="btn" id="btnSearch">搜索</button>
+      <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+    <div class="table-wrap" id="logTable"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script>
+var xslText = '';
+function load() {
+  var q = new URLSearchParams({
+    user: document.getElementById('lUser').value.trim(),
+    action: document.getElementById('lAction').value.trim(),
+    keyword: document.getElementById('lKeyword').value.trim()
+  });
+  var pendingXsl = xslText ? Promise.resolve(xslText) : fetch('xsl/logs.xsl').then(function (r) { return r.text(); }).then(function (t) { xslText = t; return t; });
+  return Promise.all([api('/api/logs/xml?' + q.toString()), pendingXsl]).then(function (arr) {
+    var sheet = new DOMParser().parseFromString(arr[1], 'application/xml');
+    var doc = new DOMParser().parseFromString(arr[0], 'application/xml');
+    var processor = new XSLTProcessor();
+    processor.importStylesheet(sheet);
+    var fragment = processor.transformToFragment(doc, document);
+    var box = document.getElementById('logTable');
+    box.innerHTML = '';
+    box.appendChild(fragment);
+    if (!doc.getElementsByTagName('log').length) box.innerHTML = '<div class="empty">没有符合条件的日志</div>';
+  });
+}
+initPage('logs', function () {
+  load().catch(function (e) { toast(e.message); });
+  document.getElementById('btnSearch').onclick = function () { load().catch(function (e) { toast(e.message); }); };
+  document.getElementById('btnReset').onclick = function () {
+    ['lUser', 'lAction', 'lKeyword'].forEach(function (id) { document.getElementById(id).value = ''; });
+    load().catch(function (e) { toast(e.message); });
+  };
+});
+</script>
+</body>
+</html>

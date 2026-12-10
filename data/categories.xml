@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categories>
+  <category id="C01"><name>计算机</name></category>
+  <category id="C02"><name>数学</name></category>
+  <category id="C03"><name>外语</name></category>
+  <category id="C04"><name>文学</name></category>
+  <category id="C05"><name>经济</name></category>
+  <category id="C06"><name>考研</name></category>
+  <category id="C07"><name>其他</name></category>
+</categories>
