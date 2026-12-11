@@ -516,11 +516,11 @@ function refreshAll() {
 
 /* ---------------------------------------------------------------- 启动 */
 
-renderUser();
+// 未登录一律跳登录页，登录后才加载数据
 loadMe().then(function () {
-  return loadCategories();
-}).then(function () {
-  return loadBooks();
+  if (!state.me) { location.replace('login.html'); return; }
+  renderUser();
+  return loadCategories().then(function () { return loadBooks(); });
 }).catch(function (err) {
   showToast('加载失败：' + err.message);
 });

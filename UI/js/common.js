@@ -9,9 +9,7 @@ var NAV = [
   ['publish.html', '发布图书', 'publish'],
   ['book-detail.html', '图书详情', 'detail'],
   ['categories.html', '分类管理', 'categories'],
-  ['logs.html', '操作日志', 'logs'],
-  ['login.html', '登录', 'login'],
-  ['register.html', '注册', 'register']
+  ['logs.html', '操作日志', 'logs']
 ];
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -85,12 +83,13 @@ function renderTop(active, me) {
   };
 }
 
-// 页面统一初始化：渲染导航、恢复登录态，再执行页面自己的逻辑
+// 页面统一初始化：未登录一律跳登录页；已登录才渲染导航与业务数据
 function initPage(active, ready) {
   var token = getToken();
   var pending = token ? api('/api/me').catch(function () { setToken(''); return null; }) : Promise.resolve(null);
   return pending.then(function (data) {
     var me = data && data.user ? data.user : null;
+    if (!me) { location.replace('login.html'); return null; }
     renderTop(active, me);
     return ready ? ready(me) : null;
   });

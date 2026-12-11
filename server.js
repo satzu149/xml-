@@ -133,6 +133,9 @@ async function handle(req, res) {
     return;
   }
 
+  // 除登录 / 注册外，所有接口都必须携带有效令牌，未登录一律拒绝
+  if (!user) { sendJson(res, 401, { ok: false, msg: '请先登录' }); return; }
+
   if (pathname === '/api/logout' && method === 'POST') {
     if (user) {
       logService.add(user.username, '退出登录', '用户主动退出', clientIp(req));
