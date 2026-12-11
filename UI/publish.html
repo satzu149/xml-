@@ -9,7 +9,7 @@
 <body>
 <div id="top"></div>
 <main class="page">
-  <div class="page-head"><h1 id="title">发布图书</h1><p>表单数据将封装成 XML 后通过 AJAX 提交</p></div>
+  <div class="page-head"><h1 id="title">✨ 发布图书</h1><p>表单数据将封装成 XML 后通过 AJAX 提交</p></div>
   <section class="card form-card" style="max-width:660px">
     <form id="form">
       <div class="field"><label>书名 *</label><input id="pTitle"></div>
@@ -58,7 +58,7 @@ initPage('publish', function (me) {
       var b = doc.getElementsByTagName('book')[0];
       if (!b) { toast('图书不存在'); return; }
       var val = function (t) { var n = b.getElementsByTagName(t)[0]; return n ? n.textContent : ''; };
-      document.getElementById('title').textContent = '修改图书（' + editId + '）';
+      document.getElementById('title').textContent = '✏️ 修改图书（' + editId + '）';
       document.getElementById('submit').textContent = '保存修改';
       fill({ title: val('title'), author: val('author'), category: val('category'), price: val('price'),
         condition: val('condition'), contact: val('contact'), status: val('status'), desc: val('desc') });

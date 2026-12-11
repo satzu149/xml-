@@ -393,7 +393,7 @@ el('mineTable').addEventListener('click', function (e) {
 
 function resetPublishForm() {
   state.editId = '';
-  el('publishTitle').textContent = '发布图书';
+  el('publishTitle').textContent = '✨ 发布图书';
   el('btnSubmit').textContent = '提交';
   el('btnCancelEdit').hidden = true;
   ['pTitle', 'pAuthor', 'pPrice', 'pContact', 'pDesc'].forEach(function (id) { el(id).value = ''; });
@@ -411,7 +411,7 @@ function startEdit(id) {
   if (!book) return;
 
   state.editId = id;
-  el('publishTitle').textContent = '修改图书（' + id + '）';
+  el('publishTitle').textContent = '✏️ 修改图书（' + id + '）';
   el('btnSubmit').textContent = '保存修改';
   el('btnCancelEdit').hidden = false;
 
@@ -425,7 +425,7 @@ function startEdit(id) {
   el('pDesc').value = book.desc;
 
   switchView('publish');
-  el('publishTitle').textContent = '修改图书（' + id + '）';
+  el('publishTitle').textContent = '✏️ 修改图书（' + id + '）';
   el('btnSubmit').textContent = '保存修改';
   el('btnCancelEdit').hidden = false;
 }
