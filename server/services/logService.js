@@ -10,9 +10,27 @@ function load() {
   return new DOMParser().parseFromString(fs.readFileSync(config.FILES.logs, 'utf8'), 'text/xml');
 }
 
+// 序列化前移除纯空白文本节点：否则每次 load→save 都会叠加换行，导致文件无限膨胀
+function stripWhitespace(node) {
+  const children = Array.prototype.slice.call(node.childNodes || []);
+  children.forEach(function (child) {
+    if (child.nodeType === 3 && !String(child.nodeValue || '').trim()) {
+      node.removeChild(child);
+    } else if (child.nodeType === 1) {
+      stripWhitespace(child);
+    }
+  });
+}
+
 function save(doc) {
-  const xml = new XMLSerializer().serializeToString(doc);
-  const pretty = xml.replace(/<log /g, '\n  <log ').replace(/<\/log>/g, '</log>\n').replace(/<\/logs>/g, '\n</logs>');
+  stripWhitespace(doc);
+  // XMLSerializer 自带 XML 声明，去掉后统一格式化，避免重复声明导致 XML 解析失败
+  const xml = new XMLSerializer().serializeToString(doc).replace(/^<\?xml[^>]*\?>\s*/, '');
+  const pretty = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    xml.replace(/<logs>/, '<logs>\n')
+       .replace(/<log /g, '  <log ')
+       .replace(/<\/log>/g, '</log>\n')
+       .replace(/<\/logs>/g, '</logs>\n');
   fs.writeFileSync(config.FILES.logs, pretty, 'utf8');
 }
 

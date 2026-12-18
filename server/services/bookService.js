@@ -2,7 +2,21 @@
 const store = require('./store');
 const config = require('../config');
 
-const FIELDS = ['id', 'title', 'author', 'category', 'price', 'condition', 'seller', 'publishDate', 'status', 'contact', 'desc'];
+// 可查询字段统一映射：id / seller 在 books.xml 中是属性（@id / @seller），其余是子元素
+const FIELD_XPATH = {
+  id: '@id',
+  title: 'title',
+  author: 'author',
+  category: 'category',
+  price: 'price',
+  condition: 'condition',
+  seller: '@seller',
+  publishDate: 'publishDate',
+  status: 'status',
+  contact: 'contact',
+  desc: 'desc'
+};
+const FIELDS = Object.keys(FIELD_XPATH);
 
 function load() {
   return store.load(config.FILES.books);
@@ -47,13 +61,23 @@ function filter(params) {
 
   const keyword = String(params.q || '').trim();
   if (keyword) {
-    const field = FIELDS.indexOf(params.field) >= 0 ? params.field : 'title';
-    if (field === 'id') {
-      conds.push('@id=' + literal(keyword));
-    } else if (params.mode === 'exact') {
-      conds.push(field + '=' + literal(keyword));
+    if (params.field === 'all') {
+      // 综合检索：书名 / 作者 / 编号 / 分类 / 卖家任一命中即可
+      const paths = ['title', 'author', '@id', 'category', '@seller'];
+      const parts = paths.map(function (path) {
+        return params.mode === 'exact'
+          ? path + '=' + literal(keyword)
+          : 'contains(' + path + ', ' + literal(keyword) + ')';
+      });
+      conds.push('(' + parts.join(' or ') + ')');
     } else {
-      conds.push('contains(' + field + ', ' + literal(keyword) + ')');
+      const field = FIELDS.indexOf(params.field) >= 0 ? params.field : 'title';
+      const path = FIELD_XPATH[field];
+      if (params.mode === 'exact') {
+        conds.push(path + '=' + literal(keyword));
+      } else {
+        conds.push('contains(' + path + ', ' + literal(keyword) + ')');
+      }
     }
   }
 

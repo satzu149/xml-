@@ -110,4 +110,4 @@
     <contact>13800000003</contact>
     <desc>课堂笔记见书页边注，不影响阅读。</desc>
   </book>
-</books>
+<book id="B100011" seller="李四"><title>高等数学</title><author>唐仁</author><category>数学</category><price>33.00</price><condition>全新</condition><publishDate>2026-12-18</publishDate><status>在售</status><contact></contact><desc></desc></book></books>

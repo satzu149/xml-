@@ -60,14 +60,17 @@ function api(path, options) {
   });
 }
 
+function isAdmin(me) { return !!(me && me.role === 'admin'); }
+
 function renderTop(active, me) {
   var box = document.getElementById('top');
   if (!box) return;
-  var links = NAV.map(function (n) {
+  // 操作日志仅管理员可见；分类管理所有人可浏览，但增删操作在页面内按角色控制
+  var links = NAV.filter(function (n) { return n[2] !== 'logs' || isAdmin(me); }).map(function (n) {
     return '<a class="nav-item' + (n[2] === active ? ' active' : '') + '" href="' + n[0] + '">' + n[1] + '</a>';
   }).join('');
   var user = me
-    ? '<span class="hello">你好，' + escapeHtml(me.name) + '</span><a href="#" id="lnkLogout">退出登录</a>'
+    ? '<span class="hello">你好，' + escapeHtml(me.name) + (isAdmin(me) ? ' <span class="status">管理员</span>' : '') + '</span><a href="#" id="lnkLogout">退出登录</a>'
     : '<a href="login.html">登录</a> / <a href="register.html">注册</a>';
   box.innerHTML = '<header class="topbar">' +
     '<div class="brand"><a href="index.html">校园二手图书交易平台</a></div>' +

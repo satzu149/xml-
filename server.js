@@ -31,9 +31,9 @@ function sendJson(res, code, obj) {
   res.end(body);
 }
 
-function sendXml(res, xml) {
-  res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' });
-  res.end(Buffer.from(xml, 'utf8'));
+function sendXml(res, xml, code) {
+  res.writeHead(code || 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(Buffer.from(String(xml), 'utf8'));
 }
 
 // 请求体兼容两种格式：application/json 与 application/xml
@@ -167,10 +167,19 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/categories' && method === 'POST') {
-    if (!user) { sendJson(res, 401, { ok: false, msg: '请先登录' }); return; }
+    if (user.role !== 'admin') { sendJson(res, 403, { ok: false, msg: '仅管理员可以新增分类' }); return; }
     const body = await readBody(req);
     const result = categoryService.add(body && body.name);
     if (result.ok) logService.add(user.username, '新增分类', '新增分类：' + result.category.name, clientIp(req));
+    sendJson(res, result.ok ? 200 : 400, result);
+    return;
+  }
+
+  const categoryIdMatch = pathname.match(/^\/api\/categories\/([^/]+)$/);
+  if (categoryIdMatch && method === 'DELETE') {
+    if (user.role !== 'admin') { sendJson(res, 403, { ok: false, msg: '仅管理员可以删除分类' }); return; }
+    const result = categoryService.remove(categoryIdMatch[1]);
+    if (result.ok) logService.add(user.username, '删除分类', '删除分类：' + result.name, clientIp(req));
     sendJson(res, result.ok ? 200 : 400, result);
     return;
   }
@@ -216,6 +225,7 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/logs' && method === 'GET') {
+    if (user.role !== 'admin') { sendJson(res, 403, { ok: false, msg: '仅管理员可以查看操作日志' }); return; }
     sendJson(res, 200, {
       ok: true,
       list: logService.list({ user: query.user || '', action: query.action || '', keyword: query.keyword || '' })
@@ -225,6 +235,7 @@ async function handle(req, res) {
 
   // 日志 XML 视图：供 logs.xsl 通过 XSLTProcessor 格式化输出
   if (pathname === '/api/logs/xml' && method === 'GET') {
+    if (user.role !== 'admin') { sendXml(res, '<?xml version="1.0" encoding="UTF-8"?><error>仅管理员可以查看操作日志</error>', 403); return; }
     sendXml(res, logService.toXml({
       user: query.user || '', action: query.action || '', keyword: query.keyword || ''
     }));

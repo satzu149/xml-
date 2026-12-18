@@ -42,4 +42,15 @@ function add(name) {
   return { ok: true, category: toObj(node) };
 }
 
-module.exports = { list: list, add: add };
+function remove(id) {
+  const doc = load();
+  const node = store.select1('//category[@id=' + store.literal(id) + ']', doc);
+  if (!node) return { ok: false, msg: '分类不存在' };
+  const nameEl = store.select1('name', node);
+  const name = nameEl ? String(nameEl.textContent || '').trim() : '';
+  node.parentNode.removeChild(node);
+  save(doc);
+  return { ok: true, name: name };
+}
+
+module.exports = { list: list, add: add, remove: remove };

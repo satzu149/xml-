@@ -15,7 +15,7 @@
     <div class="hero-links">
       <a class="btn" href="main.html">进入图书大厅</a>
       <a class="btn ghost" href="publish.html">发布图书</a>
-      <a class="btn ghost" href="logs.html">查看操作日志</a>
+      <a class="btn ghost admin-only" href="logs.html">查看操作日志</a>
     </div>
   </section>
 
@@ -32,8 +32,8 @@
       <a class="card link-card c-blue" href="book-detail.html?id=B100001"><span class="feat-emoji">📕</span><h3>图书详情</h3><p>查看编号、作者、成色、卖家与联系方式等完整信息。</p></a>
       <a class="card link-card c-pink" href="mine.html"><span class="feat-emoji">🧸</span><h3>我的发布</h3><p>按当前用户查看、修改与删除本人发布的图书。</p></a>
       <a class="card link-card c-orange" href="publish.html"><span class="feat-emoji">✨</span><h3>发布图书</h3><p>表单数据封装为 XML 后通过 AJAX 提交并写入 XML 文件。</p></a>
-      <a class="card link-card c-teal" href="categories.html"><span class="feat-emoji">🗃️</span><h3>分类管理</h3><p>浏览全部分类，登录后可新增分类。</p></a>
-      <a class="card link-card c-green" href="logs.html"><span class="feat-emoji">📜</span><h3>操作日志</h3><p>日志 XML 经 logs.xsl 格式化输出，支持多条件检索。</p></a>
+      <a class="card link-card c-teal" href="categories.html"><span class="feat-emoji">🗃️</span><h3>分类管理</h3><p>浏览全部分类，仅管理员可新增或删除分类。</p></a>
+      <a class="card link-card c-green admin-only" href="logs.html"><span class="feat-emoji">📜</span><h3>操作日志</h3><p>管理员专属：日志 XML 经 logs.xsl 格式化输出，支持多条件检索。</p></a>
     </div>
   </section>
 
@@ -44,7 +44,10 @@
 </main>
 <script src="js/common.js"></script>
 <script>
-initPage('home', function () {
+initPage('home', function (me) {
+  if (!isAdmin(me)) {
+    Array.prototype.forEach.call(document.querySelectorAll('.admin-only'), function (node) { node.hidden = true; });
+  }
   api('/api/categories').then(function (d) {
     document.getElementById('catCount').textContent = d.list.length;
   }).catch(function () {});

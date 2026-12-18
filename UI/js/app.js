@@ -61,14 +61,59 @@ function buildBookXml(fields) {
     }).join('\n') + '\n</book>';
 }
 
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// 浏览器不支持 XSLTProcessor 时的降级渲染：用 JS 生成与 books.xsl 相同结构的表格
+function renderBooksFallback(field, order) {
+  var list = state.books.slice();
+  var numeric = field === 'price';
+  list.sort(function (a, b) {
+    var va = numeric ? (Number(a[field]) || 0) : String(a[field] || '');
+    var vb = numeric ? (Number(b[field]) || 0) : String(b[field] || '');
+    var r = va < vb ? -1 : (va > vb ? 1 : 0);
+    return order === 'descending' ? -r : r;
+  });
+
+  var rows = list.map(function (b) {
+    var id = escapeHtml(b.id);
+    return '<tr>' +
+      '<td class="mono">' + id + '</td>' +
+      '<td>' + escapeHtml(b.title) + '</td>' +
+      '<td>' + escapeHtml(b.author) + '</td>' +
+      '<td>' + escapeHtml(b.category) + '</td>' +
+      '<td class="price">' + Number(b.price || 0).toFixed(2) + '</td>' +
+      '<td>' + escapeHtml(b.condition) + '</td>' +
+      '<td>' + escapeHtml(b.seller) + '</td>' +
+      '<td>' + escapeHtml(b.publishDate) + '</td>' +
+      '<td><span class="status">' + escapeHtml(b.status) + '</span></td>' +
+      '<td class="ops">' +
+      '<button type="button" class="link" data-act="view" data-id="' + id + '">查看</button>' +
+      '<button type="button" class="link" data-act="keep" data-id="' + id + '">收藏</button>' +
+      '</td></tr>';
+  }).join('');
+
+  el('bookTable').innerHTML = '<table class="book-table"><thead><tr>' +
+    '<th>编号</th><th>书名</th><th>作者</th><th>分类</th><th>价格（元）</th>' +
+    '<th>成色</th><th>卖家</th><th>发布时间</th><th>状态</th><th>操作</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
 /* ---------------------------------------------------------------- 视图切换 */
 
-var views = ['market', 'mine', 'publish', 'logs'];
+var views = ['market', 'favorites', 'mine', 'publish', 'logs'];
 
 function switchView(name) {
-  if ((name === 'mine' || name === 'publish') && !state.me) {
+  if ((name === 'favorites' || name === 'mine' || name === 'publish') && !state.me) {
     openAuth('login');
     showToast('请先登录');
+    return;
+  }
+  if (name === 'logs' && !(state.me && state.me.role === 'admin')) {
+    showToast('仅管理员可以查看操作日志');
     return;
   }
   views.forEach(function (v) {
@@ -79,6 +124,7 @@ function switchView(name) {
     btn.classList.toggle('active', btn.getAttribute('data-view') === name);
   });
 
+  if (name === 'favorites') loadFavorites();
   if (name === 'mine') loadMine();
   if (name === 'logs') loadLogs();
   if (name === 'publish') preparePublishForm();
@@ -86,10 +132,13 @@ function switchView(name) {
 
 /* ---------------------------------------------------------------- 用户 */
 
+function isAdmin() { return !!(state.me && state.me.role === 'admin'); }
+
 function renderUser() {
   var box = el('userbox');
   if (state.me) {
-    box.innerHTML = '<span class="hello">你好，' + state.me.name + '</span>' +
+    box.innerHTML = '<span class="hello">你好，' + escapeHtml(state.me.name) +
+      (isAdmin() ? ' <span class="status">管理员</span>' : '') + '</span>' +
       '<button class="link" id="btnLogout">退出登录</button>';
     el('btnLogout').onclick = logout;
   } else {
@@ -98,6 +147,10 @@ function renderUser() {
     el('btnLogin').onclick = function () { openAuth('login'); };
     el('btnRegister').onclick = function () { openAuth('register'); };
   }
+  // 操作日志入口仅管理员可见
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-item[data-view="logs"]'), function (btn) {
+    btn.hidden = !isAdmin();
+  });
 }
 
 function loadMe() {
@@ -208,32 +261,67 @@ function loadXsl() {
   });
 }
 
-function renderBooksXml(xmlText) {
-  var field = el('fField').value;
-  var type = field === 'price' ? 'number' : 'text';
+// XSL 排序使用 XML 路径：id / seller 在 XML 中是属性，需映射为 @id / @seller
+var SORT_XPATH = { id: '@id', seller: '@seller' };
 
+function renderBooksXml(xmlText) {
+  var searchField = el('fField').value;
+  // 综合搜索不对应单一字段，排序默认按编号
+  var field = searchField === 'all' ? 'id' : searchField;
+  var sortPath = SORT_XPATH[field] || field;
+  var type = field === 'price' ? 'number' : 'text';
+  var order = el('fOrder').value;
+
+  var dom = new DOMParser().parseFromString(xmlText, 'application/xml');
+  if (dom.getElementsByTagName('parsererror').length) throw new Error('XML 解析失败');
+
+  state.books = Array.prototype.map.call(dom.getElementsByTagName('book'), function (node) {
+    var val = function (tag) {
+      var n = node.getElementsByTagName(tag)[0];
+      return n ? n.textContent : '';
+    };
+    return {
+      id: node.getAttribute('id') || val('bookId'),
+      seller: node.getAttribute('seller') || val('sellerName') || val('seller'),
+      title: val('title'), author: val('author'), category: val('category'),
+      price: val('price'), condition: val('condition'), publishDate: val('publishDate'),
+      status: val('status'), contact: val('contact'), desc: val('desc') || val('description')
+    };
+  });
+
+  function finish(wrap) {
+    if (!state.books.length) {
+      wrap.innerHTML = '<table class="book-table"><tbody>' +
+        '<tr><td class="empty" colspan="10">没有符合条件的图书</td></tr></tbody></table>';
+      state.rows = []; // 空提示行不计入分页，避免显示"共1条"
+    } else {
+      state.rows = Array.prototype.slice.call(wrap.querySelectorAll('tbody tr'));
+    }
+    // 收藏按钮显示当前状态
+    var favs = getFavs();
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-act="keep"]'), function (b) {
+      var isFav = favs.indexOf(b.getAttribute('data-id')) >= 0;
+      b.textContent = isFav ? '已收藏' : '收藏';
+      b.classList.toggle('danger', isFav);
+    });
+    state.page = 1;
+    applyPage();
+  }
+
+  // 部分浏览器/预览环境没有 XSLTProcessor，降级为 JS 渲染，保证表格可用
+  if (typeof XSLTProcessor === 'undefined') {
+    state.usingFallback = true;
+    renderBooksFallback(field, order);
+    finish(el('bookTable'));
+    return Promise.resolve();
+  }
+
+  state.usingFallback = false;
   return loadXsl().then(function (template) {
     var xsl = template
-      .replace('__SORT_SELECT__', field)
+      .replace('__SORT_SELECT__', sortPath)
       .replace('__SORT_TYPE__', type)
-      .replace('__SORT_ORDER__', el('fOrder').value);
-
-    var dom = new DOMParser().parseFromString(xmlText, 'application/xml');
-    if (dom.getElementsByTagName('parsererror').length) throw new Error('XML 解析失败');
-
-    state.books = Array.prototype.map.call(dom.getElementsByTagName('book'), function (node) {
-      var val = function (tag) {
-        var n = node.getElementsByTagName(tag)[0];
-        return n ? n.textContent : '';
-      };
-      return {
-        id: node.getAttribute('id') || val('bookId'),
-        seller: node.getAttribute('seller') || val('sellerName') || val('seller'),
-        title: val('title'), author: val('author'), category: val('category'),
-        price: val('price'), condition: val('condition'), publishDate: val('publishDate'),
-        status: val('status'), contact: val('contact'), desc: val('desc') || val('description')
-      };
-    });
+      .replace('__SORT_ORDER__', order);
 
     var sheet = new DOMParser().parseFromString(xsl, 'application/xml');
     var processor = new XSLTProcessor();
@@ -243,20 +331,19 @@ function renderBooksXml(xmlText) {
     var wrap = el('bookTable');
     wrap.innerHTML = '';
     wrap.appendChild(fragment);
-    if (!state.books.length) {
-      wrap.innerHTML = '<table class="book-table"><tbody>' +
-        '<tr><td class="empty" colspan="10">没有符合条件的图书</td></tr></tbody></table>';
-    }
-    state.rows = Array.prototype.slice.call(wrap.querySelectorAll('tbody tr'));
-    state.page = 1;
-    applyPage();
+    finish(wrap);
+  }).catch(function (err) {
+    // XSL 转换本身出错时也降级，避免整页空白
+    state.usingFallback = true;
+    renderBooksFallback(field, order);
+    finish(el('bookTable'));
   });
 }
 
 function loadBooks() {
   var query = new URLSearchParams({
     category: el('fCategory').value,
-    field: el('fField').value === 'publishDate' ? 'publishDate' : el('fField').value,
+    field: el('fField').value,
     mode: el('fMode').value,
     q: el('fKeyword').value.trim()
   });
@@ -293,7 +380,7 @@ el('fKeyword').addEventListener('keydown', function (e) { if (e.key === 'Enter')
 
 el('btnReset').onclick = function () {
   el('fCategory').value = '';
-  el('fField').value = 'price';
+  el('fField').value = 'all';
   el('fOrder').value = 'ascending';
   el('fSize').value = '10';
   el('fKeyword').value = '';
@@ -309,11 +396,97 @@ el('bookTable').addEventListener('click', function (e) {
   if (!btn) return;
   var id = btn.getAttribute('data-id');
   if (btn.getAttribute('data-act') === 'view') { openDetail(id); return; }
-  var favs = JSON.parse(localStorage.getItem('xml_book_favs') || '[]');
-  if (favs.indexOf(id) < 0) { favs.push(id); showToast('已加入收藏'); }
-  else { favs = favs.filter(function (x) { return x !== id; }); showToast('已取消收藏'); }
-  localStorage.setItem('xml_book_favs', JSON.stringify(favs));
+  if (btn.getAttribute('data-act') === 'keep') { toggleFav(id); return; }
 });
+
+/* ---------------------------------------------------------------- 我的收藏 */
+
+function getFavs() {
+  try { return JSON.parse(localStorage.getItem('xml_book_favs') || '[]'); }
+  catch (e) { return []; }
+}
+
+function setFavs(list) { localStorage.setItem('xml_book_favs', JSON.stringify(list)); }
+
+function toggleFav(id) {
+  var favs = getFavs();
+  var at = favs.indexOf(id);
+  if (at >= 0) { favs.splice(at, 1); showToast('已取消收藏'); }
+  else { favs.push(id); showToast('已加入收藏'); }
+  setFavs(favs);
+  // 同步图书大厅按钮文字
+  Array.prototype.forEach.call(document.querySelectorAll('#bookTable [data-act="keep"]'), function (b) {
+    if (b.getAttribute('data-id') === id) b.textContent = favs.indexOf(id) >= 0 ? '已收藏' : '收藏';
+  });
+  if (!el('view-favorites').hidden) loadFavorites();
+}
+
+function loadFavorites() {
+  var favs = getFavs();
+  var wrap = el('favTable');
+  if (!favs.length) {
+    wrap.innerHTML = '<div class="empty">还没有收藏图书，去图书大厅点「收藏」吧</div>';
+    return Promise.resolve();
+  }
+  wrap.innerHTML = '<div class="empty">加载中…</div>';
+  // 收藏只存编号，图书详情从 /api/books 实时读取，保证改价/下架后展示最新数据
+  return api('/api/books').then(function (xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    var all = Array.prototype.map.call(doc.getElementsByTagName('book'), function (node) {
+      var val = function (tag) {
+        var n = node.getElementsByTagName(tag)[0];
+        return n ? n.textContent : '';
+      };
+      return {
+        id: node.getAttribute('id') || val('bookId'),
+        seller: node.getAttribute('seller') || val('sellerName') || val('seller'),
+        title: val('title'), author: val('author'), category: val('category'),
+        price: val('price'), condition: val('condition'), publishDate: val('publishDate'),
+        status: val('status'), contact: val('contact'), desc: val('desc') || val('description')
+      };
+    });
+    var map = {};
+    all.forEach(function (b) { map[b.id] = b; });
+    var list = favs.map(function (id) { return map[id]; }).filter(Boolean);
+
+    // 清理已不存在的收藏编号
+    var missing = favs.filter(function (id) { return !map[id]; });
+    if (missing.length) setFavs(favs.filter(function (id) { return map[id]; }));
+
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty">收藏的图书已不存在，列表已自动清理</div>';
+      return;
+    }
+    var rows = list.map(function (b) {
+      var id = escapeHtml(b.id);
+      return '<tr>' +
+        '<td class="mono">' + id + '</td>' +
+        '<td>' + escapeHtml(b.title) + '</td>' +
+        '<td>' + escapeHtml(b.author) + '</td>' +
+        '<td>' + escapeHtml(b.category) + '</td>' +
+        '<td class="price">' + Number(b.price || 0).toFixed(2) + '</td>' +
+        '<td>' + escapeHtml(b.seller) + '</td>' +
+        '<td><span class="status">' + escapeHtml(b.status) + '</span></td>' +
+        '<td class="ops">' +
+        '<button type="button" class="link" data-fav-view="' + id + '">查看</button>' +
+        '<button type="button" class="link danger" data-fav-del="' + id + '">取消收藏</button>' +
+        '</td></tr>';
+    }).join('');
+    wrap.innerHTML = '<table class="book-table"><thead><tr>' +
+      '<th>编号</th><th>书名</th><th>作者</th><th>分类</th><th>价格（元）</th>' +
+      '<th>卖家</th><th>状态</th><th>操作</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table>';
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-fav-view]'), function (btn) {
+      btn.onclick = function () { openDetail(btn.getAttribute('data-fav-view')); };
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-fav-del]'), function (btn) {
+      btn.onclick = function () { toggleFav(btn.getAttribute('data-fav-del')); };
+    });
+  }).catch(function (err) {
+    wrap.innerHTML = '<div class="empty">加载失败：' + escapeHtml(err.message) + '</div>';
+  });
+}
 
 /* ---------------------------------------------------------------- 图书详情 */
 

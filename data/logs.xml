@@ -1,105 +1,170 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <logs>
-  
-  <log id="L0001">
-    <time>2026-11-28 09:00:00</time>
-    <user>系统</user>
-    <action>初始化</action>
-    <detail>系统加载 4 个 XML 数据文件（users.xml、books.xml、categories.xml、logs.xml）</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0002">
-    <time>2026-11-28 09:37:13</time>
-    <user>lisi</user>
-    <action>登录</action>
-    <detail>用户登录成功</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0003">
-    <time>2026-11-28 09:48:02</time>
-    <user>李四</user>
-    <action>发布</action>
-    <detail>发布图书：计算机组成原理（第3版）（B100001）</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0004">
-    <time>2026-11-28 10:02:26</time>
-    <user>李四</user>
-    <action>修改</action>
-    <detail>修改图书：数据结构（C语言版）（B100005）</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0005">
-    <time>2026-11-28 11:51:04</time>
-    <user>admin</user>
-    <action>登录</action>
-    <detail>用户登录成功</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0006">
-    <time>2026-11-28 11:51:06</time>
-    <user>admin</user>
-    <action>退出登录</action>
-    <detail>用户主动退出</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0007">
-    <time>2026-11-28 11:51:16</time>
-    <user>202402151360</user>
-    <action>登录失败</action>
-    <detail>用户名或密码错误</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0008">
-    <time>2026-11-28 11:51:20</time>
-    <user>202402151360</user>
-    <action>登录失败</action>
-    <detail>用户名或密码错误</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0009">
-    <time>2026-11-28 11:55:23</time>
-    <user>lisi</user>
-    <action>登录</action>
-    <detail>用户登录成功</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0010">
-    <time>2026-11-28 11:56:09</time>
-    <user>lisi</user>
-    <action>退出登录</action>
-    <detail>用户主动退出</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-  
-  <log id="L0011">
-    <time>2026-11-28 11:57:08</time>
-    <user>lisi</user>
-    <action>登录</action>
-    <detail>用户登录成功</detail>
-    <ip>127.0.0.1</ip>
-  </log>
-
-
-  <log id="L0012"><time>2026-12-10 11:39:44</time><user>satzu</user><action>注册</action><detail>新用户注册：kh</detail><ip>127.0.0.1</ip></log>
-
+  <log id="L0001"><time>2026-11-28 09:00:00</time><user>系统</user><action>初始化</action><detail>系统加载 4 个 XML 数据文件（users.xml、books.xml、categories.xml、logs.xml）</detail><ip>127.0.0.1</ip></log>
+  <log id="L0002"><time>2026-11-28 09:37:13</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0003"><time>2026-11-28 09:48:02</time><user>李四</user><action>发布</action><detail>发布图书：计算机组成原理（第3版）（B100001）</detail><ip>127.0.0.1</ip></log>
+  <log id="L0004"><time>2026-11-28 10:02:26</time><user>李四</user><action>修改</action><detail>修改图书：数据结构（C语言版）（B100005）</detail><ip>127.0.0.1</ip></log>
+  <log id="L0005"><time>2026-11-28 11:51:04</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0006"><time>2026-11-28 11:51:06</time><user>admin</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0009"><time>2026-11-28 11:55:23</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0010"><time>2026-11-28 11:56:09</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0011"><time>2026-11-28 11:57:08</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0013"><time>2026-12-18 14:08:04</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0014"><time>2026-12-18 14:09:43</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0015"><time>2026-12-18 15:10:53</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0018"><time>2026-12-18 15:14:32</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0019"><time>2026-12-18 15:14:38</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0020"><time>2026-12-18 15:14:43</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0021"><time>2026-12-18 15:14:53</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0022"><time>2026-12-18 15:15:05</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0023"><time>2026-12-18 15:15:43</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0024"><time>2026-12-18 15:18:10</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0025"><time>2026-12-18 15:18:20</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0036"><time>2026-12-18 15:20:26</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0037"><time>2026-12-18 15:20:41</time><user>admin</user><action>新增分类</action><detail>新增分类：c08</detail><ip>127.0.0.1</ip></log>
+  <log id="L0038"><time>2026-12-18 15:20:53</time><user>admin</user><action>新增分类</action><detail>新增分类：c09 英语</detail><ip>127.0.0.1</ip></log>
+  <log id="L0039"><time>2026-12-18 15:21:05</time><user>admin</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0040"><time>2026-12-18 15:21:31</time><user>admin</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0041"><time>2026-12-18 15:21:46</time><user>admin</user><action>检索</action><detail>字段：price，方式：模糊，关键词：线</detail><ip>127.0.0.1</ip></log>
+  <log id="L0042"><time>2026-12-18 15:21:59</time><user>admin</user><action>检索</action><detail>字段：price，方式：模糊，关键词：线性代数</detail><ip>127.0.0.1</ip></log>
+  <log id="L0043"><time>2026-12-18 15:22:11</time><user>admin</user><action>检索</action><detail>字段：price，方式：模糊，关键词：大学英语</detail><ip>127.0.0.1</ip></log>
+  <log id="L0044"><time>2026-12-18 15:22:19</time><user>admin</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0045"><time>2026-12-18 15:22:21</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0046"><time>2026-12-18 15:22:26</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：线性代数</detail><ip>127.0.0.1</ip></log>
+  <log id="L0047"><time>2026-12-18 15:22:34</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：线性代数</detail><ip>127.0.0.1</ip></log>
+  <log id="L0048"><time>2026-12-18 15:22:38</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：线</detail><ip>127.0.0.1</ip></log>
+  <log id="L0049"><time>2026-12-18 15:22:38</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：线</detail><ip>127.0.0.1</ip></log>
+  <log id="L0050"><time>2026-12-18 15:22:48</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0051"><time>2026-12-18 15:22:49</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0052"><time>2026-12-18 15:22:49</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0053"><time>2026-12-18 15:22:50</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0054"><time>2026-12-18 15:22:50</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0055"><time>2026-12-18 15:22:50</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0056"><time>2026-12-18 15:22:51</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0057"><time>2026-12-18 15:22:51</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0058"><time>2026-12-18 15:22:53</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0059"><time>2026-12-18 15:22:53</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0060"><time>2026-12-18 15:22:53</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：翟象俊</detail><ip>127.0.0.1</ip></log>
+  <log id="L0061"><time>2026-12-18 15:24:15</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0062"><time>2026-12-18 15:24:15</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0063"><time>2026-12-18 15:24:15</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0064"><time>2026-12-18 15:24:26</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0065"><time>2026-12-18 15:24:26</time><user>lisi</user><action>检索</action><detail>字段：id，方式：模糊，关键词：B1000</detail><ip>127.0.0.1</ip></log>
+  <log id="L0066"><time>2026-12-18 15:24:26</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机' or '1'='1</detail><ip>127.0.0.1</ip></log>
+  <log id="L0067"><time>2026-12-18 15:24:26</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：精确，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0068"><time>2026-12-18 15:24:31</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0069"><time>2026-12-18 15:24:31</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0070"><time>2026-12-18 15:24:31</time><user>lisi</user><action>检索</action><detail>字段：author，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0071"><time>2026-12-18 15:24:31</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：15</detail><ip>127.0.0.1</ip></log>
+  <log id="L0072"><time>2026-12-18 15:24:31</time><user>lisi</user><action>检索</action><detail>字段：publishDate，方式：模糊，关键词：2026-11-02</detail><ip>127.0.0.1</ip></log>
+  <log id="L0073"><time>2026-12-18 15:24:31</time><user>lisi</user><action>检索</action><detail>字段：category，方式：精确，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0074"><time>2026-12-18 15:26:39</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0075"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：price，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0076"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0077"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0078"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：id，方式：模糊，关键词：B100</detail><ip>127.0.0.1</ip></log>
+  <log id="L0079"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0080"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：模糊，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0081"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：精确，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0082"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：author，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0083"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：15.50</detail><ip>127.0.0.1</ip></log>
+  <log id="L0084"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：publishDate，方式：模糊，关键词：2026-11</detail><ip>127.0.0.1</ip></log>
+  <log id="L0085"><time>2026-12-18 15:26:39</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：组成</detail><ip>127.0.0.1</ip></log>
+  <log id="L0086"><time>2026-12-18 15:27:13</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0087"><time>2026-12-18 15:27:13</time><user>lisi</user><action>登录失败</action><detail>用户名或密码错误</detail><ip>127.0.0.1</ip></log>
+  <log id="L0088"><time>2026-12-18 15:29:24</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0089"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0090"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：id，方式：模糊，关键词：B100</detail><ip>127.0.0.1</ip></log>
+  <log id="L0091"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0092"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：模糊，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0093"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：精确，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0094"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：author，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0095"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：price，方式：精确，关键词：15.50</detail><ip>127.0.0.1</ip></log>
+  <log id="L0096"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：publishDate，方式：模糊，关键词：2026-11</detail><ip>127.0.0.1</ip></log>
+  <log id="L0097"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：组成</detail><ip>127.0.0.1</ip></log>
+  <log id="L0098"><time>2026-12-18 15:29:24</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机' or '1'='1</detail><ip>127.0.0.1</ip></log>
+  <log id="L0099"><time>2026-12-18 15:29:32</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0102"><time>2026-12-18 15:29:32</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100011</detail><ip>127.0.0.1</ip></log>
+  <log id="L0104"><time>2026-12-18 15:29:32</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100011</detail><ip>127.0.0.1</ip></log>
+  <log id="L0105"><time>2026-12-18 15:29:32</time><user>lisi</user><action>删除</action><detail>删除图书（B100011）</detail><ip>127.0.0.1</ip></log>
+  <log id="L0106"><time>2026-12-18 15:29:32</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100011</detail><ip>127.0.0.1</ip></log>
+  <log id="L0107"><time>2026-12-18 15:29:58</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0108"><time>2026-12-18 15:29:58</time><user>lisi</user><action>检索</action><detail>字段：id，方式：模糊，关键词：B100</detail><ip>127.0.0.1</ip></log>
+  <log id="L0109"><time>2026-12-18 15:29:58</time><user>lisi</user><action>检索</action><detail>字段：seller，方式：精确，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0110"><time>2026-12-18 15:29:58</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0111"><time>2026-12-18 15:29:58</time><user>lisi</user><action>登录失败</action><detail>用户名或密码错误</detail><ip>127.0.0.1</ip></log>
+  <log id="L0112"><time>2026-12-18 15:30:35</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0113"><time>2026-12-18 15:30:49</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0114"><time>2026-12-18 15:30:50</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0115"><time>2026-12-18 15:30:51</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0116"><time>2026-12-18 15:30:55</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0117"><time>2026-12-18 15:30:56</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0118"><time>2026-12-18 15:30:56</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0119"><time>2026-12-18 15:30:56</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高鸿业</detail><ip>127.0.0.1</ip></log>
+  <log id="L0120"><time>2026-12-18 15:31:06</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：左</detail><ip>127.0.0.1</ip></log>
+  <log id="L0121"><time>2026-12-18 15:31:13</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高</detail><ip>127.0.0.1</ip></log>
+  <log id="L0122"><time>2026-12-18 15:31:15</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高</detail><ip>127.0.0.1</ip></log>
+  <log id="L0123"><time>2026-12-18 15:31:16</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：高</detail><ip>127.0.0.1</ip></log>
+  <log id="L0124"><time>2026-12-18 15:31:31</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：Thomas H. Cormen</detail><ip>127.0.0.1</ip></log>
+  <log id="L0125"><time>2026-12-18 15:31:32</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：Thomas H. Cormen</detail><ip>127.0.0.1</ip></log>
+  <log id="L0126"><time>2026-12-18 15:31:32</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：Thomas H. Cormen</detail><ip>127.0.0.1</ip></log>
+  <log id="L0127"><time>2026-12-18 15:31:36</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：T</detail><ip>127.0.0.1</ip></log>
+  <log id="L0128"><time>2026-12-18 15:31:36</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：T</detail><ip>127.0.0.1</ip></log>
+  <log id="L0129"><time>2026-12-18 15:31:36</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：T</detail><ip>127.0.0.1</ip></log>
+  <log id="L0130"><time>2026-12-18 15:31:43</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：曹雪芹</detail><ip>127.0.0.1</ip></log>
+  <log id="L0131"><time>2026-12-18 15:31:45</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：曹雪芹</detail><ip>127.0.0.1</ip></log>
+  <log id="L0132"><time>2026-12-18 15:31:45</time><user>lisi</user><action>检索</action><detail>字段：title，方式：精确，关键词：曹雪芹</detail><ip>127.0.0.1</ip></log>
+  <log id="L0133"><time>2026-12-18 15:31:46</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：曹雪芹</detail><ip>127.0.0.1</ip></log>
+  <log id="L0134"><time>2026-12-18 15:31:46</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：曹雪芹</detail><ip>127.0.0.1</ip></log>
+  <log id="L0135"><time>2026-12-18 15:31:54</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：线</detail><ip>127.0.0.1</ip></log>
+  <log id="L0136"><time>2026-12-18 15:32:09</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0137"><time>2026-12-18 15:33:55</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0138"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0139"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：计算机网络</detail><ip>127.0.0.1</ip></log>
+  <log id="L0140"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：B100006</detail><ip>127.0.0.1</ip></log>
+  <log id="L0141"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：李四</detail><ip>127.0.0.1</ip></log>
+  <log id="L0142"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0143"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：数学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0144"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：精确，关键词：同济大学数学系</detail><ip>127.0.0.1</ip></log>
+  <log id="L0145"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：精确，关键词：B100006</detail><ip>127.0.0.1</ip></log>
+  <log id="L0146"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0147"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：计算机' or '1'='1</detail><ip>127.0.0.1</ip></log>
+  <log id="L0148"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：author，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0149"><time>2026-12-18 15:33:55</time><user>lisi</user><action>检索</action><detail>字段：title，方式：模糊，关键词：计算机</detail><ip>127.0.0.1</ip></log>
+  <log id="L0150"><time>2026-12-18 15:37:11</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0151"><time>2026-12-18 15:37:32</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0152"><time>2026-12-18 15:37:37</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0153"><time>2026-12-18 15:37:49</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：线</detail><ip>127.0.0.1</ip></log>
+  <log id="L0154"><time>2026-12-18 15:37:55</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：离散</detail><ip>127.0.0.1</ip></log>
+  <log id="L0155"><time>2026-12-18 15:38:01</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：严</detail><ip>127.0.0.1</ip></log>
+  <log id="L0156"><time>2026-12-18 15:38:12</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0157"><time>2026-12-18 15:39:53</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：线性</detail><ip>127.0.0.1</ip></log>
+  <log id="L0158"><time>2026-12-18 15:39:59</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：唐</detail><ip>127.0.0.1</ip></log>
+  <log id="L0159"><time>2026-12-18 15:40:07</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0160"><time>2026-12-18 15:40:11</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0161"><time>2026-12-18 15:40:17</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0162"><time>2026-12-18 15:40:23</time><user>admin</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0163"><time>2026-12-18 15:40:28</time><user>admin</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0164"><time>2026-12-18 15:41:02</time><user>admin</user><action>新增分类</action><detail>新增分类：俄语类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0165"><time>2026-12-18 15:42:36</time><user>admin</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0166"><time>2026-12-18 15:42:39</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0167"><time>2026-12-18 15:42:59</time><user>lisi</user><action>发布</action><detail>发布图书：高等数学（B100011）</detail><ip>127.0.0.1</ip></log>
+  <log id="L0168"><time>2026-12-18 15:43:13</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0169"><time>2026-12-18 15:43:17</time><user>lisi</user><action>退出登录</action><detail>用户主动退出</detail><ip>127.0.0.1</ip></log>
+  <log id="L0170"><time>2026-12-18 15:45:59</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0171"><time>2026-12-18 15:46:19</time><user>lisi</user><action>检索</action><detail>字段：id，方式：精确，关键词：B100001</detail><ip>127.0.0.1</ip></log>
+  <log id="L0172"><time>2026-12-18 15:55:32</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0173"><time>2026-12-18 15:55:32</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0174"><time>2026-12-18 15:55:32</time><user>admin</user><action>新增分类</action><detail>新增分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0175"><time>2026-12-18 15:55:32</time><user>admin</user><action>删除分类</action><detail>删除分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0176"><time>2026-12-18 15:55:49</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0177"><time>2026-12-18 15:55:49</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0178"><time>2026-12-18 15:55:49</time><user>admin</user><action>新增分类</action><detail>新增分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0179"><time>2026-12-18 15:55:49</time><user>admin</user><action>删除分类</action><detail>删除分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0180"><time>2026-12-18 15:55:49</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
+  <log id="L0181"><time>2026-12-18 15:56:10</time><user>admin</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0182"><time>2026-12-18 15:56:10</time><user>lisi</user><action>登录</action><detail>用户登录成功</detail><ip>127.0.0.1</ip></log>
+  <log id="L0183"><time>2026-12-18 15:56:10</time><user>admin</user><action>新增分类</action><detail>新增分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0184"><time>2026-12-18 15:56:10</time><user>admin</user><action>删除分类</action><detail>删除分类：权限测试分类</detail><ip>127.0.0.1</ip></log>
+  <log id="L0185"><time>2026-12-18 15:56:10</time><user>lisi</user><action>检索</action><detail>字段：all，方式：模糊，关键词：同济大学</detail><ip>127.0.0.1</ip></log>
 </logs>
